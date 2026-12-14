@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useTheme } from 'next-themes'
 import { checkMode } from '@/utils/darkMode';
-import { argbFromHex, themeFromSourceColor, applyTheme } from "@material/material-color-utilities";
+import { applyDynamicTheme, DEFAULT_VARIANT, isValidVariant } from '@/utils/dynamicTheme';
 import ThemePicker from '@/components/ThemePicker';
 import Footer from '@/components/Footer';
 import Head from 'next/head';
@@ -26,37 +26,31 @@ const Layout = ({ children, title = DEFAULT_TITLE, description = DEFAULT_DESCRIP
     '#5D0FDD'
   ]
 
-  const updateLocalStorage = (color) => {
-    localStorage.setItem('ryanparagTheme', color);
-  }
-
-  const checkedSavedTheme = () => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      if (localStorage.getItem('ryanparagTheme') !== null) {
-        return localStorage.getItem('ryanparagTheme')
-      }
-    } else return false
-  }
-
-  const { theme, systemTheme, setTheme } = useTheme();
+  const { theme, systemTheme } = useTheme();
 
   const [currentColor, setCurrentColor] = useState(themeColors[0])
+  const [variant, setVariant] = useState(DEFAULT_VARIANT)
   const [darkMode, setDarkMode] = useState(checkMode(theme, systemTheme))
 
-  const runColor = (color) => {
-    const theme = themeFromSourceColor(argbFromHex(color));
-    return theme
-  }
-
   useEffect(() => {
-    const savedTheme = checkedSavedTheme()
-    if (savedTheme) setCurrentColor(savedTheme)
+    const savedColor = localStorage.getItem('ryanparagTheme')
+    const savedVariant = localStorage.getItem('ryanparagThemeVariant')
+    if (savedColor) setCurrentColor(savedColor)
+    if (isValidVariant(savedVariant)) setVariant(savedVariant)
   }, []);
 
   useEffect(() => {
-    applyTheme(runColor(currentColor), {target: document.getElementById('body'), dark: darkMode})
-    updateLocalStorage(currentColor)
-  }, [currentColor, darkMode]);
+    applyDynamicTheme(document.getElementById('body'), currentColor, variant, darkMode)
+  }, [currentColor, variant, darkMode]);
+
+  // The hue wheel updates on every drag frame, so persist only once it settles.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      localStorage.setItem('ryanparagTheme', currentColor)
+      localStorage.setItem('ryanparagThemeVariant', variant)
+    }, 300)
+    return () => clearTimeout(id)
+  }, [currentColor, variant]);
 
   return(
     <>
@@ -90,6 +84,8 @@ const Layout = ({ children, title = DEFAULT_TITLE, description = DEFAULT_DESCRIP
           currentColor={currentColor}
           setCurrentColor={setCurrentColor}
           themeColors={themeColors}
+          variant={variant}
+          setVariant={setVariant}
           darkMode={darkMode}
           setDarkMode={setDarkMode}
         />

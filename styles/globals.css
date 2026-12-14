@@ -277,19 +277,19 @@
   }
   
   .text-themeTertiaryContainer {
-    color: var(--md-sys-color-tertiatry-container);
+    color: var(--md-sys-color-tertiary-container);
   }
   
   .bg-themeTertiaryContainer {
-    background: var(--md-sys-color-tertiatry-container);
+    background: var(--md-sys-color-tertiary-container);
   }
   
   .text-themeOnTertiaryContainer {
-    color: var(--md-sys-color-on-tertiatry-container);
+    color: var(--md-sys-color-on-tertiary-container);
   }
   
   .bg-themeOnTertiaryContainer {
-    background: var(--md-sys-color-on-tertiatry-container);
+    background: var(--md-sys-color-on-tertiary-container);
   }
   
   .text-themeError {
