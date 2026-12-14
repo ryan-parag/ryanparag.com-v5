@@ -18,7 +18,11 @@ const GradientHeader = () => {
       <motion.div
         className="h-96 absolute -top-40 -left-24 -right-24 dark:opacity-20 opacity-40 pointer-events-none blur-2xl z-0"
         style={{
-          background: 'linear-gradient(to bottom, var(--md-sys-color-primary), transparent)'
+          // Primary → tertiary across, faded out downward. Styles that rotate
+          // tertiary away from primary (Expressive, Fidelity) get a real two-tone wash.
+          background: 'linear-gradient(to right, var(--md-sys-color-primary), var(--md-sys-color-tertiary))',
+          WebkitMaskImage: 'linear-gradient(to bottom, black, transparent)',
+          maskImage: 'linear-gradient(to bottom, black, transparent)',
         }}
         initial={{ rotate: 0 }}
         whileInView= {{ rotate: '-8deg' }}

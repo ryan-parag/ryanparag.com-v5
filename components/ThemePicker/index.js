@@ -53,7 +53,10 @@ const DarkModeButton = ({ darkMode, setDarkMode, margin }) => {
   )
 }
 
-const ThemePicker = ({ currentColor, setCurrentColor, themeColors, darkMode, setDarkMode }) => {
+const ThemePicker = ({ currentColor, setCurrentColor, themeColors, variant, setVariant, darkMode, setDarkMode }) => {
+
+  const sameColor = (a, b) => a?.toLowerCase() === b?.toLowerCase()
+  const isCustom = !themeColors.some((c) => sameColor(c, currentColor))
 
   const [isVisible, setIsVisible] = useState(false);
   const [height, setHeight] = useState(0)
@@ -122,7 +125,7 @@ const ThemePicker = ({ currentColor, setCurrentColor, themeColors, darkMode, set
           >
             <AnimatePresence>
               {
-                currentColor === item && (
+                sameColor(currentColor, item) && (
                   <motion.span
                     className="h-0 w-0 bg-white ring-2 ring-white ring-opacity-50 rounded-full inline-flex items-center justify-center relative"
                     animate={{ width: '16px', height: '16px' }}
@@ -149,7 +152,14 @@ const ThemePicker = ({ currentColor, setCurrentColor, themeColors, darkMode, set
           </button>
         ))
       }
-      <ColorPicker currentColor={currentColor} setCurrentColor={setCurrentColor}/>
+      <ColorPicker
+        currentColor={currentColor}
+        setCurrentColor={setCurrentColor}
+        isCustom={isCustom}
+        variant={variant}
+        setVariant={setVariant}
+        darkMode={darkMode}
+      />
     </motion.div>
   )
 }
